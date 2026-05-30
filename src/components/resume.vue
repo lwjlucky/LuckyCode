@@ -78,30 +78,21 @@ export default {
       // 防止用户短时间内滚动多次，设置滚动间隔大于一秒才能生效
       // 判断滚动间隔时间
       let scrollduration = event.timeStamp - this.lastscroll
-      console.log(scrollduration)
       if (scrollduration > 1000) {
-        // 将这一次的滚动时间记录为上一次合法的滚动时间
         this.lastscroll = event.timeStamp
-        console.log('合法的滚动')
-        // 判断滚动方向进行操作
         if (event.deltaY > 0) {
-          console.log('down')
           if (this.init === 4) {
             this.init = 1
           } else {
             this.init = this.init + 1
           }
         } else {
-          console.log('up')
           if (this.init === 1) {
             this.init = 4
           } else {
             this.init = this.init - 1
           }
         }
-      } else {
-        // 如果滚动不合法就不做任何操作
-        console.log('请爱护你的鼠标不要连续滚动！')
       }
     },
     nextPage () {
@@ -117,7 +108,6 @@ export default {
     // 然后监听window的resize事件．在浏览器窗口变化时再设置下背景图高度
     window.onresize = () => {
       this.clientHeight = `${document.documentElement.clientHeight}px`
-      console.log(this.clientHeight)
     }
   }
 }

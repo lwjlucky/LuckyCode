@@ -26,7 +26,7 @@
             <template v-for="item in accounts">
               <el-col :span="6" :key="item.class">
                 <div class="iconBox">
-                  <a :href="item.link"><i class="iconfont iconSet" :class="item.class"></i></a>
+                  <a :href="item.link" target="_blank" rel="noopener noreferrer"><i class="iconfont iconSet" :class="item.class"></i></a>
                 </div>
               </el-col>
             </template>
